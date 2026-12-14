@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>베이스볼픽 BaseballPick — 하남·강동·송파·강남 야구 레슨 가격표</title>
+<meta name="description" content="전화·DM 없이 먼저 보는 야구 레슨 가격표. 하남·강동·송파·강남 야구 레슨장 22곳, 야구×피지컬 콜라보 12곳, 야구 전문 병원·클리닉 9곳을 공개 정보로 비교.">
+<style>
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+
+:root{
+  --navy:#0F2342;--navy-2:#17325A;--green:#146C43;--green-600:#0F5836;--green-soft:#E7F3EC;--green-line:#BEDDCA;
+  --ink:#141C26;--muted:#66748A;--line:#E4E9F0;--bg:#F5F7FA;--card:#FFFFFF;
+  --shadow:0 1px 2px rgba(15,35,66,.06), 0 8px 24px -12px rgba(15,35,66,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Pretendard','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:15px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:16px;white-space:nowrap}
+.brand .ball{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;
+  background:var(--green);color:#fff;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.brand .ball svg{width:17px;height:17px;display:block}
+.brand small{font-weight:600;font-size:10.5px;letter-spacing:.06em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.topbar .meta{font-size:11.5px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(720px 320px at 88% -10%, rgba(20,108,67,.55), transparent 62%),
+    radial-gradient(520px 300px at 6% 110%, rgba(23,50,90,.9), transparent 65%),
+    linear-gradient(160deg,#0F2342 0%,#122C50 55%,#0F2342 100%);
+  color:#fff;padding:34px 0 30px;position:relative;overflow:hidden;
+}
+.hero:after{content:'';position:absolute;right:-70px;top:-40px;width:260px;height:260px;border-radius:50%;
+  border:34px solid rgba(255,255,255,.045);pointer-events:none}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.02em;
+  color:#A7E8C3;background:rgba(20,108,67,.28);border:1px solid rgba(167,232,195,.28);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,6.4vw,42px);line-height:1.26;letter-spacing:-.035em;font-weight:800}
+.hero h1 .hl{position:relative;display:inline-block;color:#fff}
+.hero h1 .hl:after{content:'';position:absolute;left:0;right:0;bottom:.08em;height:.34em;background:rgba(35,170,110,.5);border-radius:2px;z-index:-1}
+.hero p.sub{margin:0;color:rgba(255,255,255,.74);font-size:14px;line-height:1.62;max-width:660px}
+.hero p.sub b{color:#fff;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stat{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 13px;min-width:100px}
+.stat b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.stat span{font-size:11px;color:rgba(255,255,255,.62);font-weight:500}
+.stat.open{border-color:rgba(120,224,165,.4);background:rgba(20,108,67,.3)}
+.stat.open b{color:#9BE9BE}
+.stat.hosp b{color:#BFD8FF}
+
+/* ---------- filter bar ---------- */
+.filterbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);box-shadow:0 6px 18px -16px rgba(15,35,66,.5)}
+.filterbar .wrap{padding-top:12px;padding-bottom:12px}
+.tabs{display:flex;gap:4px;background:#EEF2F7;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:11px}
+.tab{flex:1;appearance:none;border:0;background:transparent;cursor:pointer;font-family:inherit;
+  font-size:12.5px;font-weight:600;color:var(--muted);padding:9px 6px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s;white-space:nowrap}
+.tab .cnt{font-size:11px;font-weight:700;color:#8C99AC;background:#E2E8F0;border-radius:999px;padding:1px 6px;line-height:1.5}
+.tab[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,35,66,.14)}
+.tab[aria-selected="true"] .cnt{background:var(--green-soft);color:var(--green)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{position:relative;flex:1 1 220px;min-width:190px}
+.search input{width:100%;font-family:inherit;font-size:13px;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 34px;outline:none}
+.search input::placeholder{color:#9AA6B8}
+.search input:focus{border-color:var(--green-line);box-shadow:0 0 0 3px rgba(20,108,67,.1)}
+.search .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;color:#9AA6B8;pointer-events:none}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chipset .lbl{font-size:11px;font-weight:700;color:#8C99AC;align-self:center;margin-right:1px}
+.chip{appearance:none;font-family:inherit;cursor:pointer;font-size:12.5px;font-weight:600;color:#4A586C;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:#C9D4E2}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:12.5px;font-weight:600;color:#4A586C;padding:6px 0}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{width:38px;height:22px;border-radius:999px;background:#D5DDE8;position:relative;transition:.18s;flex:none}
+.switch .track:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked + .track{background:var(--green)}
+.switch input:checked + .track:after{left:19px}
+.switch input:checked ~ .switch-text{color:var(--green)}
+.resultline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}
+.resultline b{color:var(--ink);font-weight:700}
+.reset{appearance:none;border:0;background:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px}
+.reset[hidden]{display:none}
+
+/* ---------- content ---------- */
+main{padding:20px 0 8px}
+.section-head{margin:2px 0 14px}
+.section-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+.section-head p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+.combos{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}
+.combo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.combo:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green)}
+.combo .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--green-soft);color:var(--green);font-size:11.5px;font-weight:800;margin-right:6px}
+.combo h3{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.combo .pair{font-size:11.5px;font-weight:600;color:var(--green-600);background:var(--green-soft);padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:7px}
+.combo p{margin:0;font-size:12px;line-height:1.6;color:#4A586C}
+.combo .tagline{margin-top:8px;font-size:11px;color:#94A1B3}
+
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:9px;transition:.16s}
+.card:hover{box-shadow:0 2px 4px rgba(15,35,66,.06),0 14px 30px -16px rgba(15,35,66,.3);transform:translateY(-1px)}
+.card-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.badge{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;line-height:1.55;white-space:nowrap}
+.badge.region{background:#EDF1F7;color:#41526B}
+.badge.region[data-r="하남"]{background:#EAF1FB;color:#2F5D9A}
+.badge.region[data-r="강동"]{background:#F0EEE9;color:#7A6238}
+.badge.region[data-r="송파"]{background:#EEF0F6;color:#4B4E86}
+.badge.region[data-r="강남"]{background:#F3EDF9;color:#5B3C86}
+.badge.tag{background:#F4F6F9;color:#5A687C;font-weight:600}
+.badge.badge-type{background:var(--green-soft);color:var(--green-600)}
+.badge.hosp-type{background:#EAF0FB;color:#2E4E86}
+.badge.p-open{background:var(--green);color:#fff;margin-left:auto}
+.badge.p-closed{background:#EFF2F6;color:#7C889B;margin-left:auto;font-weight:600}
+.card h3{margin:2px 0 0;font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--navy);line-height:1.4}
+.card .addr{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+.card .parts{margin:-3px 0 0;font-size:11.5px;font-weight:600;color:#7C8CA4;line-height:1.5}
+.card .sum{margin:0;font-size:12.5px;color:#44505F;line-height:1.55}
+.bbr{background:#F2F8F4;border:1px solid #D9EBE1;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.55;color:#204B36}
+.bbr b{color:#146C43;font-weight:700;display:inline-flex;align-items:center;gap:4px;margin-right:2px}
+.bbr b svg{width:12px;height:12px;flex:none}
+.card .note{margin:0;font-size:11.5px;color:#8A96A8;line-height:1.5;padding-left:9px;border-left:2px solid #E6EAF1}
+
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:2px 0}
+.spec > div{background:#FBFCFD;padding:8px 10px;min-width:0}
+.spec dt{font-size:10px;font-weight:700;color:#93A0B2;letter-spacing:.02em;margin-bottom:2px}
+.spec dd{margin:0;font-size:12px;line-height:1.5;color:#2A3646}
+.spec .price{background:#fff}
+.spec .price dd{font-weight:700;color:var(--green-600)}
+.spec .price.is-closed dd{font-weight:600;color:#8B97A9;font-size:11.5px}
+.spec .price ul{margin:0;padding:0;list-style:none}
+.spec .price li{white-space:normal;overflow-wrap:anywhere}
+.spec .price .cond{display:block;font-weight:500;color:#76839A;font-size:10.5px;white-space:normal;margin-top:2px}
+
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:3px}
+.btn{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:12px;font-weight:600;text-decoration:none;
+  border-radius:9px;padding:8px 11px;border:1px solid var(--line);background:#fff;color:#3A4759;cursor:pointer;transition:.15s;line-height:1.2}
+.btn:hover{border-color:#C9D4E2;background:#FAFBFD}
+.btn.call{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.call:hover{background:#1A3357;border-color:#1A3357}
+.btn .dot{width:5px;height:5px;border-radius:50%;background:#9AA6B8}
+.btn.call .dot{background:#7EE0A8}
+.nochannel{font-size:11.5px;color:#93A0B2}
+
+.empty{background:#fff;border:1px dashed #D6DEE9;border-radius:16px;padding:38px 20px;text-align:center;color:var(--muted);font-size:13px}
+.empty b{display:block;color:var(--navy);font-size:14px;margin-bottom:4px}
+.empty .btn{margin-top:12px}
+
+.banner{margin:28px 0 12px;border-radius:18px;padding:22px 20px;color:#fff;
+  background:radial-gradient(520px 200px at 90% 0%, rgba(20,108,67,.75), transparent 65%), linear-gradient(150deg,#0F2342,#16345B)}
+.banner.alt{margin:0 0 26px;background:radial-gradient(520px 200px at 90% 0%, rgba(40,80,150,.7), transparent 65%), linear-gradient(150deg,#0F2342,#1B3A63)}
+.banner h2{margin:0 0 8px;font-size:clamp(16px,4.4vw,20px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.banner p{margin:0 0 16px;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.76);max-width:640px}
+.banner .btn-mock{display:inline-flex;align-items:center;gap:7px;appearance:none;font-family:inherit;cursor:pointer;
+  background:#23A96E;border:0;color:#fff;font-weight:700;font-size:13px;padding:11px 16px;border-radius:10px}
+.banner .btn-mock:hover{background:#1E9A63}
+.banner .hint{display:block;margin-top:9px;font-size:11px;color:rgba(255,255,255,.5)}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0 30px}
+footer .wrap{display:flex;flex-direction:column;gap:8px}
+footer .fbrand{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+footer p{margin:0;font-size:11.5px;line-height:1.7;color:#8592A5}
+footer .src{color:#9AA6B8}
+
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,20,35,.55)}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:380px;width:100%;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.modal h3{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--navy)}
+.modal p{margin:0 0 16px;font-size:12.5px;line-height:1.65;color:#4A586C}
+.modal .close{width:100%;appearance:none;font-family:inherit;cursor:pointer;background:var(--navy);color:#fff;border:0;
+  font-weight:700;font-size:13px;padding:11px;border-radius:10px}
+
+@media (min-width:600px){
+  .combos{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:44px 0 38px}
+}
+@media (min-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .tabs{max-width:600px}
+  .tab{font-size:13px}
+  .card{padding:17px}
+  .banner{padding:28px 26px}
+  .hero p.sub{font-size:15px}
+}
+@media (min-width:1100px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:52px 0 46px}
+}
+@media (max-width:759px){
+  .filterbar .wrap{padding-top:10px;padding-bottom:10px}
+  .chipset{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .chipset::-webkit-scrollbar{display:none}
+  .chipset .lbl{flex:none}
+  .chip{flex:none}
+  .filters > .chipset{width:100%}
+  .search{flex:1 1 100%}
+  .tab{padding:9px 4px;gap:4px}
+  .tab .cnt{padding:1px 5px}
+  .filterbar{position:static}
+  .topbar .m-long{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="ball" aria-hidden="true">B</span> 베이스볼픽 <small>BaseballPick</small></div>
+    <div class="meta"><span class="m-long">파일럿 1단계 · </span>2026.12.15 공개정보</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">하남 · 강동 · 송파 · 강남 야구 레슨 비교</span>
+    <h1>전화·DM 없이 먼저 보는<br><span class="hl">야구 레슨 가격표</span> (하남·강동·송파·강남)</h1>
+    <p class="sub">레슨장 22곳, 피지컬·필라테스 콜라보 12곳, 야구 전문 병원·클리닉 9곳의 <b>공개 정보만</b> 모았습니다. 가격이 공개된 곳은 <b>금액과 조건을 그대로</b>, 공개되지 않은 곳은 <b>비공개로 정직하게</b> 표시합니다.</p>
+    <div class="stats">
+      <div class="stat"><b id="statCenters">34</b><span>등록 센터 (레슨·콜라보)</span></div>
+      <div class="stat hosp"><b id="statHosp">9</b><span>야구 전문 병원·클리닉</span></div>
+      <div class="stat open"><b id="statOpen">8</b><span>가격 공개</span></div>
+      <div class="stat"><b id="statClosed">35</b><span>가격 비공개</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="filterbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="lesson">야구 레슨장 <span class="cnt" id="cntLesson">22</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="collab">피지컬 콜라보 <span class="cnt" id="cntCollab">12</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="hospital">🏥 병원·클리닉 <span class="cnt" id="cntHosp">9</span></button>
+    </div>
+
+    <div class="filters">
+      <div class="search">
+        <span class="ico">🔍</span>
+        <input type="search" id="q" placeholder="센터명 · 코치명 · 동네 검색" aria-label="센터명, 코치명, 동네 검색">
+      </div>
+      <div class="chipset" id="regionChips" aria-label="지역 필터">
+        <span class="lbl">지역</span>
+        <button class="chip" aria-pressed="true" data-region="전체">전체</button>
+        <button class="chip" aria-pressed="false" data-region="하남">하남</button>
+        <button class="chip" aria-pressed="false" data-region="강동">강동</button>
+        <button class="chip" aria-pressed="false" data-region="송파">송파</button>
+        <button class="chip" aria-pressed="false" data-region="강남">강남</button>
+      </div>
+      <div class="chipset" id="tagChips" aria-label="대상 필터"></div>
+      <label class="switch">
+        <input type="checkbox" id="priceOnly">
+        <span class="track"></span>
+        <span class="switch-text">가격 공개된 곳만 보기</span>
+      </label>
+    </div>
+
+    <div class="resultline">
+      <span id="resultText">센터를 불러오는 중…</span>
+      <button class="reset" id="resetBtn" hidden>필터 초기화</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <section id="comboSection" hidden>
+      <div class="section-head">
+        <h2>야구 + 피지컬 추천 조합 예시</h2>
+        <p>이 권역에 “레슨 + 피지컬 패키지 가격”을 공개한 곳은 아직 0곳입니다. 그래서 조합 예시로 먼저 보여드립니다.</p>
+      </div>
+      <div class="combos">
+        <article class="combo">
+          <h3><span class="num">1</span> 구속 · 투구 밸런스</h3>
+          <span class="pair">레슨장 + 노다웃퍼포먼스 / 올즈윈퍼포먼스랩 / FE트레이닝</span>
+          <p>야구 기술 파트와 피칭 25m 공간을 함께 둔 트레이닝 센터(노다웃) · 드라이브라인 구속증가 코치교육 이수(올즈윈) · “투구 메커니즘·어깨/팔꿈치 관리” 종목 특화 명시(FE 강남·송파).</p>
+          <span class="tagline">패키지 가격 미공개 · 조합 예시</span>
+        </article>
+        <article class="combo">
+          <h3><span class="num">2</span> 주루 · 스피드</h3>
+          <span class="pair">레슨장 + 노리밋 트레이닝센터</span>
+          <p>홈페이지에 “야구 피칭 = 단거리 달리기 메커니즘” 명시. 달리기 자세 교정·가속·민첩성으로 도루 스타트에 대응.</p>
+          <span class="tagline">패키지 가격 미공개 · 조합 예시</span>
+        </article>
+        <article class="combo">
+          <h3><span class="num">3</span> 코어 · 부상방지</h3>
+          <span class="pair">레슨장 + 천호 바로선 야구 필라테스 (강동) / PBL (강남)</span>
+          <p>야구선수 출신 12년 원장이 직접 지도하는 “야구 필라테스”. 흉추 가동성·고관절 회전·코어 안정성 중심.</p>
+          <span class="tagline">패키지 가격 미공개 · 조합 예시</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="hospNote" hidden>
+      <div class="section-head">
+        <h2>야구 전문 병원·클리닉 (송파·강동·하남·강남)</h2>
+        <p>야구 투구·어깨·팔꿈치를 공개적으로 다루는 곳만 골랐습니다. 공개 정보 정리이며 진단·치료를 대신하지 않습니다. 비급여 금액은 기관이 공개한 자료 기준입니다.</p>
+      </div>
+    </section>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <b>조건에 맞는 센터가 없습니다</b>
+      지역·대상 필터를 넓히거나 “가격 공개된 곳만 보기”를 꺼 보세요.
+      <button class="btn" id="emptyReset">필터 초기화</button>
+    </div>
+
+    <section class="banner">
+      <h2>센터·코치님이신가요?</h2>
+      <p>가격표를 투명하게 공개하고 ‘가격 공개 인증’ 배지를 받아보세요. 학부모와 사회인 선수가 전화하기 전에 먼저 비교할 수 있게 됩니다.</p>
+      <button class="btn-mock" id="mockBtn">가격 공개 인증 신청하기 <span aria-hidden="true">→</span></button>
+      <span class="hint">※ 파일럿 시안입니다. 실제 접수·전송은 되지 않습니다.</span>
+    </section>
+
+    <section class="banner alt">
+      <h2>병원·클리닉도 함께 보여주세요</h2>
+      <p>부상 후 복귀 계획(레슨 재개 시점, 투구 수 제한)을 병원 소견과 함께 비교할 수 있으면 학부모가 가장 많이 찾는 페이지가 됩니다. 3단계에서 기관 제휴로 채울 자리입니다.</p>
+      <button class="btn-mock" id="mockBtn2">기관 제휴 문의 (준비 중) <span aria-hidden="true">→</span></button>
+      <span class="hint">※ 파일럿 시안입니다. 실제 접수·전송은 되지 않습니다.</span>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="fbrand">베이스볼픽 BaseballPick — 파일럿 1단계</span>
+    <p>가격·운영시간은 각 센터·기관이 공개한 정보를 2026-12-15에 수집한 값입니다. 게시 시점 기준이며 실제와 다를 수 있으니 <b>방문 전 재확인</b>하세요. 병원 정보는 일반 정보이며 의학적 진단·치료를 대신하지 않습니다.</p>
+    <p class="src">출처: 센터·병원 공식 홈페이지, 인스타그램, 학원 정보(learns.academy), 야구인닷컴 레슨장 등록정보, 당근 동네업체 공개 프로필, 건강보험심사평가원 공개 비급여 자료, 언론 인터뷰·보도. 로그인·전화·DM 문의 없이 공개된 정보만 사용했습니다. 지도상 실체가 확인되지 않은 1곳(3STEPS)은 게시에서 제외했고, 강남구는 운영·주소가 확인되지 않은 양신스포츠아카데미·LBS·야바베이스볼도 제외했습니다.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <h3 id="modalTitle">모의 안내 화면입니다</h3>
+    <p>이 버튼은 3단계 입점·제휴 영업용 자리입니다. 실제 신청서 전송·저장은 되지 않고, 어떤 정보도 외부로 나가지 않습니다.</p>
+    <button class="close" id="modalClose">확인</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   데이터 출처: downloads/baseball_pilot/centers_pilot.json
+   - 3STEPS(지도상 실체 미확인) 제외 → 레슨장 17 + 콜라보 9 = 센터 26
+   - 강남구 추가: 레슨장 5 + 콜라보 3 + 병원 3 (centers_pilot_gangnam.json)
+   - 야구 전문 병원·클리닉 6곳 별도 탭 (강남 3곳 추가)
+   - 금액(비급여)이 공개된 곳만 금액 표기(8곳), 나머지는 비공개 배지로 통일
+   ========================================================= */
+const CLOSED = '가격 미공개 · 전화/DM 문의';
+const HCLOSED = '비급여 미공개 · 병원 문의';
+
+const CENTERS = [
+  /* ---------------- 야구 레슨장 · 하남 (7) ---------------- */
+  {
+    tab:'lesson', id:'hanam-postseason', name:'포스트시즌 베이스볼', region:'하남',
+    tags:['엘리트','사회인'], parts:'투수 · 타격 · 수비 · 피지컬',
+    addr:'경기도 하남시 서하남로19번길 50 (감북동)',
+    sum:'이상우 대표 — 선수 맞춤 1:1 레슨, 심리 코치·피지컬 트레이닝 통합 운영',
+    period:'1:1 맞춤 레슨 · 동계훈련(초6~중3)',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인 (무료레슨 문구·조건 불명)',
+    note:'배팅 이용료는 블로그 후기에 가격표 사진으로만 첨부되어 금액 확인 불가',
+    phone:'02-485-1123',
+    links:[{label:'인스타그램',url:'https://www.instagram.com/no.1_postseason/'},{label:'당근 프로필',url:'https://www.daangn.com/kr/local-profile/포스트시즌-베이스볼-jisy1d77tpkv/'}]
+  },
+  {
+    tab:'lesson', id:'hanam-bcs', name:'BCS 베이스볼퍼포먼스', region:'하남',
+    tags:['유소년','엘리트','사회인'], parts:'투수(투구 메커니즘) · 타격(동작분석)',
+    addr:'경기도 하남시 미사대로 520 한강미사2차 D동 9층 934호',
+    sum:'김우식 대표 — KBO 선수 50명 이상 지도, 드래프트 프로 진출 80명 이상',
+    period:'동작 분석 기반 1:1 코칭',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'공식 홈페이지는 현재 접속 오류 — 가격·프로그램은 학원 정보와 인스타로만 확인',
+    phone:'010-7348-9100',
+    links:[{label:'인스타그램',url:'https://www.instagram.com/bcs_baseball/'},{label:'학원 정보',url:'https://learns.academy/academies/K3H9WCV7SC'}]
+  },
+  {
+    tab:'lesson', id:'hanam-korean', name:'코리안베이스볼', region:'하남',
+    tags:['유소년','엘리트','사회인'], parts:'투수(18.44m 마운드) · 타격 · 티볼 · 웨이트',
+    addr:'경기도 하남시 초광산단로 3 디엔제이 3층',
+    sum:'프로 출신 코치 + 전문 과정 수료 코치진 · 3층 + 옥상 필드, 야간 라이트',
+    period:'엘리트 · 사회인 · 유소년 트레이닝',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'가능 (금액 미확인)',
+    note:'학원 정보에 ‘체험수업 있음’ 표기만 있고 금액·조건은 없음',
+    phone:'0508-0327-7242',
+    links:[{label:'학원 정보',url:'https://learns.academy/academies/B2UNZQPVPC/코리안베이스볼'}]
+  },
+  {
+    tab:'lesson', id:'hanam-jeil-little', name:'하남제일 리틀야구단', region:'하남',
+    tags:['유소년'], parts:'타격 · 수비 · 투구 · 팀 훈련',
+    addr:'경기도 하남시 초이로92번길 42 2층 (초이동, 지번 선동 117)',
+    sum:'두산 베어스 출신 이정호 감독 + 전문 지도자 자격 코치진',
+    period:'취미반 · 주말반 · 주니어반(팀 훈련)',
+    session:'2시간 (평일 취미반 15~17시)',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'야구단이라 회비 구조(월회비+대회비)가 일반 레슨장과 달라 단순 비교에 부적합',
+    phone:'010-6439-4677',
+    links:[{label:'야구인닷컴',url:'https://record.yaguin.com/lesson_detail_youth.php?lf_sq=350'}],
+    extras:'주차장 · 픽업서비스'
+  },
+  {
+    tab:'lesson', id:'hanam-gugu', name:'구구베이스볼 클럽', region:'하남',
+    tags:['유소년'], parts:'기본기 · 타격 · 수비 · 야외 수업',
+    addr:'경기도 하남시 초이로 49 3층 (초이동 319-31)',
+    sum:'유소년 전문 트레이너 · 100% 취미반 운영, 130평 실내 + 야외 전용구장',
+    period:'취미반 중심(유소년)',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'회원모집 안내·수업시간표 게시물은 있으나 가격 미표기',
+    phone:'02-426-2999',
+    links:[{label:'블로그',url:'https://blog.naver.com/99baseballclub'}],
+    extras:'주차 완비 · 픽업서비스 · 학부모 대기실'
+  },
+  {
+    tab:'lesson', id:'hanam-baseballmaster', name:'베이스볼마스터 야구연습장', region:'하남',
+    tags:['사회인','엘리트'], parts:'타격 · 투수 · 수비(팀 포메이션)',
+    addr:'경기도 하남시 미사동로37번길 125 (미사동)',
+    sum:'김정남 감독 — 사회인 그룹레슨 중심, 개인·엘리트는 별도 문의',
+    period:'사회인 그룹레슨(1·3·5개월)',
+    session:'미공개',
+    price:{open:true, lines:['1개월 200,000원','3개월 400,000원','5개월 650,000원'], cond:'그룹레슨 기준 · 개인·엘리트 별도 문의'},
+    trial:'미확인 (일일권 운영)',
+    note:'업체가 당근 ‘가격’ 항목에 직접 기재. 홈페이지 상단에는 최고가(400,000원~)만 노출',
+    phone:'',
+    links:[{label:'당근 프로필',url:'https://www.daangn.com/kr/local-profile/베이스볼마스터-야구연습장-야구레슨장-하남야구-연습장-ze4u7wzusc2v/'}],
+    extras:'무료 주차 · 24시간 연중무휴'
+  },
+  {
+    tab:'lesson', id:'hanam-master-academy', name:'마스터베이스볼아카데미', region:'하남',
+    tags:['유소년','사회인'], parts:'투수 · 포수 · 타격 · 내야 · 외야',
+    addr:'경기도 하남시 초일로193번길 24 (초이동·초일동)',
+    sum:'경기지도사 자격 보유 프로 출신 코치 상주 · 전 포지션 1:1 레슨',
+    period:'1:1 · 그룹 · 팀 단체 · 대관',
+    session:'미공개 (개별 문의)',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인 (사전 상세 상담)',
+    note:'‘레슨 시간은 개별 문의 필요’로 안내 · 같은 주소에 별도 상호 등록 가능성 확인 안 됨',
+    phone:'',
+    links:[{label:'학원 정보',url:'https://learns.academy/academies/FS4NU9NT7U/마스터베이스볼아카데미'}],
+    extras:'웨이트 공간(스미스머신·배틀로프)'
+  },
+
+  /* ---------------- 야구 레슨장 · 강동 (5) ---------------- */
+  {
+    tab:'lesson', id:'gangdong-yamisa', name:'야미사 아카데미', region:'강동',
+    tags:['유소년','사회인','엘리트'], parts:'투구 · 타격 · 수비 · 구속 측정',
+    addr:'서울특별시 강동구 천호대로176길 32 B2',
+    sum:'고양 원더스·파주 챌린저 출신 코치 · 약 110평, 층고 5m 인조잔디+마운드',
+    period:'유소년 교실 / 사회인 그룹·개인',
+    session:'2시간 (유소년반 15~17시·17~19시)',
+    price:{open:true, lines:['유소년 교실 105,000원 (기간 단위 미표기)'], cond:'월·4주 구분 불가 · 사회인 그룹·개인 가격은 비공개'},
+    trial:'미확인',
+    note:'사회인 그룹·개인레슨 가격은 공개 없음. 2018년 블로그의 ‘월 10만 원’은 현재가 미확인이라 제외',
+    phone:'010-3568-7673',
+    links:[{label:'홈페이지',url:'https://yamisa.modoo.at/'},{label:'인스타그램',url:'https://www.instagram.com/yamisa_academy/'}],
+    extras:'주차 · 셔틀 가능'
+  },
+  {
+    tab:'lesson', id:'gangdong-pro', name:'프로베이스볼아카데미', region:'강동',
+    tags:['유소년','사회인','엘리트'], parts:'포수 · 투수 · 내야수 · 타격',
+    addr:'서울특별시 강동구 천호대로 1238 프라자상가 지하 1층 (둔촌동)',
+    sum:'김창혁 대표(프로 11년) + 한화·LG·두산·상무·기아 출신 코치 6명, 트레이너 3명 상주',
+    period:'포지션별 1:1 · 유소년 취미/선수반',
+    session:'미공개',
+    price:{open:true, lines:['유소년팀 야구 105,000원 (기간 단위 미표기)'], cond:'엘리트·사회인 레슨은 전화문의'},
+    trial:'미확인',
+    note:'영상 분석 피드백 · 트레이닝 룸 · 스포츠멘탈 상담 병행',
+    phone:'010-4462-1652',
+    links:[{label:'인스타그램',url:'https://www.instagram.com/pro_baseball_academy__'},{label:'블로그',url:'https://blog.naver.com/ckdgur4972'}],
+    extras:'주차 · 셔틀'
+  },
+  {
+    tab:'lesson', id:'gangdong-ddam', name:'베이스볼 DDAM', region:'강동',
+    tags:['사회인','유소년'], parts:'투수 · 기본기',
+    addr:'서울특별시 강동구 성내로 52 지하층',
+    sum:'프로 경력 20년 대표 코치 + 트레이닝 코치 · 기본기 정립 중심 커리큘럼',
+    period:'투수 레슨 · 야구 교실',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'',
+    phone:'',
+    links:[{label:'학원 정보',url:'https://learns.academy/academies/PI6F9JAEMS/베이스볼-ddam'}]
+  },
+  {
+    tab:'lesson', id:'gangdong-allzwin-baseball', name:'올즈윈베이스볼센터', region:'강동',
+    tags:['유소년','엘리트','사회인'], parts:'기술 훈련 · 트레이닝 · 재활',
+    addr:'서울특별시 강동구 천호대로177길 39 거산유팰리스2차 지하 3층',
+    sum:'전문 코치진 + 전문 트레이너 · 드라이브라인 구속증가 정식 코치교육 이수',
+    period:'유소년 야구단 · 기술+트레이닝',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'같은 건물에 올즈윈퍼포먼스랩(재활·퍼포먼스)이 있어 “레슨+피지컬” 결합 구조',
+    phone:'02-470-4958',
+    links:[{label:'홈페이지',url:'https://allzwinsports.com/program/training/baseball'},{label:'퍼포먼스랩',url:'https://plab.allzwinsports.com/'}]
+  },
+  {
+    tab:'lesson', id:'gangdong-jin', name:'진베이스볼아카데미', region:'강동',
+    tags:[], parts:'정보 미확인',
+    addr:'서울특별시 강동구 길동 399-2 지하 1층 (지번 주소)',
+    sum:'지도에 운영 중으로 등록만 확인 — 코치·프로그램·운영시간 공개 정보 없음',
+    period:'미확인',
+    session:'미확인',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'도로명 주소·운영시간·코치 정보 전부 미확인 — 게시 전 주소 보강 필요',
+    phone:'',
+    links:[]
+  },
+
+  /* ---------------- 야구 레슨장 · 송파 (5) ---------------- */
+  {
+    tab:'lesson', id:'songpa-mineball', name:'마인볼 야구아카데미', region:'송파',
+    tags:['유소년','엘리트','사회인'], parts:'투수 · 타격 · 포수 · 포지션별 지도',
+    addr:'서울특별시 송파구 문정로4길 32 신우빌딩 지하 1층 (문정동)',
+    sum:'프로 출신 코치진 · ‘최강야구’ 이홍구 연계 야구교실 · 수준별 반 편성',
+    period:'취미 · 대회 · 선수반(수준별)',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'가능 (금액 미확인)',
+    note:'학원 정보에 ‘수업내용’만 있고 금액 항목 없음 · 당근에 ‘1회 체험’ 배지',
+    phone:'0504-0651-6366',
+    links:[{label:'인스타그램',url:'https://www.instagram.com/jeon_3799'},{label:'당근 프로필',url:'https://www.daangn.com/kr/local-profile/마인볼-야구아카데미-pmjh5m6uzoss/'}],
+    extras:'주차 · 송파-위례 전지역 픽업셔틀'
+  },
+  {
+    tab:'lesson', id:'songpa-battingdoctor', name:'배팅닥터', region:'송파',
+    tags:['유소년','엘리트'], parts:'타격',
+    addr:'서울특별시 송파구 삼학사로19길 2 (삼전동)',
+    sum:'타격 전문 · “프로야구선수와 아마추어 선수가 가장 많이 찾은 아카데미” 표방',
+    period:'주1회 / 주2회 / 주3회 · 1:1·그룹',
+    session:'미공개 (별도 문의)',
+    price:{open:false, lines:[CLOSED]},
+    trial:'가능 (금액 미확인)',
+    note:'같은 주소의 지도 등록명이 ‘더배팅닥터 1호점’ — 지점명 혼동 주의',
+    phone:'0508-9590-6791',
+    links:[{label:'인스타그램',url:'https://www.instagram.com/batting_doctor/'},{label:'당근 프로필',url:'https://www.daangn.com/kr/local-profile/배팅닥터-tyj31ctq2d8y/'}],
+    extras:'주차 가능'
+  },
+  {
+    tab:'lesson', id:'songpa-one', name:'원베이스볼센터', region:'송파',
+    tags:['사회인','유소년'], parts:'투수 · 타격 · 트레이닝 존',
+    addr:'서울특별시 송파구 한가람로 448 (풍납동, 동아한가람 상가 지하 1층)',
+    sum:'투타 전문 코치진 · 240평 규모, 3D 체형 교정 스캔 후 레슨 방향 설정',
+    period:'1:1 레슨 10회권',
+    session:'미공개',
+    price:{open:true, lines:['1:1 10회 800,000원 (회당 8만 원 · 3월 이벤트 기준)'], cond:''},
+    trial:'가능',
+    note:'업체 소개글의 ‘3월 이벤트’ 시점 문구라 현재가 재확인 필요 · 당근 ‘가격’ 항목은 별도 문의',
+    phone:'0504-4649-2611',
+    links:[{label:'인스타그램',url:'https://www.instagram.com/reel/DGI2yWZv4pj/'},{label:'당근 프로필',url:'https://www.daangn.com/kr/local-profile/원베이스볼센터-kzkusbywb8ui/'}],
+    extras:'주차 가능'
+  },
+  {
+    tab:'lesson', id:'songpa-true', name:'참된야구 아카데미', region:'송파',
+    tags:['유소년','엘리트'], parts:'투구(스로잉 메커니즘) · 송구',
+    addr:'서울특별시 송파구 백제고분로50길 8 복명빌딩 지하 1층 (방이동)',
+    sum:'강승현 대표 — 롯데·한화 11년 선수, 피칭 데이터 분석가 · 론픽 기반 메카닉·구속 프로그램',
+    period:'1:1 투구·송구 교정',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'학원 정보 과목에 ‘요가/필라테스’가 함께 표기 — 병행 가능성 확인 안 됨',
+    phone:'',
+    links:[{label:'학원 정보',url:'https://learns.academy/academies/NGLUAL738R/참된야구-아카데미'},{label:'언론 인터뷰',url:'https://www.themosttimes.co.kr/57112'}]
+  },
+  {
+    tab:'lesson', id:'songpa-sbc', name:'송파베이스볼클럽', region:'송파',
+    tags:['유소년'], parts:'기본기 · 타격 · 수비 · 투구 · 동작 분석',
+    addr:'서울특별시 송파구 오금로 229 대세빌딩 (방이동)',
+    sum:'전담 코치 포지션별 지도 · 취미·육성·선수반, 부상 재활·보강 훈련 병행',
+    period:'취미 · 육성 · 선수반(초등)',
+    session:'2시간 (화~목 16~18시)',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'대한유소년야구연맹 대회 출전 선택 가능 · 실외 구장 + 실내 연습장',
+    phone:'0508-0322-6282',
+    links:[{label:'학원 정보',url:'https://learns.academy/academies/2AGQ48WU9H/송파베이스볼클럽'}],
+    extras:'송파구 픽업 차량'
+  },
+
+  /* ---------------- 야구 레슨장 · 강남 (5) ---------------- */
+  {
+    tab:'lesson', id:'gangnam-dogok', name:'도곡야구아카데미', region:'강남',
+    tags:['유소년','엘리트','사회인'], parts:'투수 · 타격 · 수비 · 포지션별 1:1',
+    addr:'서울특별시 강남구 영동대로 318 지하 3층 (대치동)',
+    sum:'프로선수 출신 코치진 · 300평 규모 피칭장·타격장·수비훈련장, 강남구BC U12·U15 운영',
+    period:'유소년 취미반 · 강남구유소년야구단 · 엘리트 육성 · 사회인 1:1/그룹',
+    session:'1:1 60분 · 그룹 90분 · 배팅 레슨 80분 (홈페이지 운영표)',
+    price:{open:false, lines:[CLOSED]},
+    trial:'가능 (체험수업 있음 · 금액 미확인)',
+    note:'홈페이지 레슨표의 1:1·2:1·3:1·선수개인·그룹·대관이 모두 “별도문의” — 공개된 금액 없음',
+    phone:'02-573-8303',
+    links:[{label:'홈페이지',url:'http://www.dogokacademy.com/'},{label:'당근 프로필',url:'https://www.daangn.com/kr/local-profile/도곡아카데미-uwmdpfo8jibn/'}],
+    extras:'주차 · 픽업 셔틀 · 삼성역 도보 7분'
+  },
+  {
+    tab:'lesson', id:'gangnam-baseball-academy', name:'강남 야구 아카데미', region:'강남',
+    tags:['유소년','사회인','엘리트'], parts:'투수 · 타격 · 수비',
+    addr:'서울특별시 강남구 자곡로 174-10 205·206호 (세곡동)',
+    sum:'김우석 감독(서울고-연세대-한화 이글스 출신) + 코치진 · 취미반/선수반, 1:1·1:2~1:4 그룹',
+    period:'유소년 취미반 · 선수반 · 1:1/소수 그룹',
+    session:'미공개',
+    price:{open:true, lines:['유소년 취미야구 105,000원 (학원정보 “한 달 학원비” 기준)'], cond:'센터 자체 가격표 공개 아님 · 선수반·1:1 가격 미표기'},
+    trial:'미확인',
+    note:'금액은 학원 정보 사이트가 “한 달 학원비” 항목으로 적은 값 — 월 기준 여부는 센터 재확인 필요. 지도 주소(자곡로 174-10)와 학원정보 주소(헌릉로571길 60-1)가 달라 재확인 필요',
+    phone:'02-451-8302',
+    links:[{label:'인스타그램',url:'https://www.instagram.com/gangnam_baseball/'},{label:'학원 정보',url:'https://learns.academy/academies/FEMV86WD7Z/강남-야구-아카데미'}],
+    extras:'픽업 셔틀'
+  },
+  {
+    tab:'lesson', id:'gangnam-sstc', name:'SSTC 야구아카데미', region:'강남',
+    tags:['유소년','엘리트','사회인'], parts:'투수 · 타격 · 3D 바이오메카닉스 분석',
+    addr:'서울특별시 강남구 압구정로 144 지하 1층 (신사동)',
+    sum:'KBO 3개 구단(LG·한화·KT) 협력 트레이닝 파트너 표방 · SSTC 스포츠과학연구소와 3D 동작분석 피드백',
+    period:'초등~성인 맞춤 레슨·트레이닝',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'공식 홈페이지 접속 오류(HTTP 522) — 가격은 학원 정보·인스타에서도 확인되지 않음',
+    phone:'0508-0356-1097',
+    links:[{label:'인스타그램',url:'https://www.instagram.com/sstc_sport'},{label:'학원 정보',url:'https://learns.academy/academies/ITYTQG61JV/sstc-야구아카데미'}]
+  },
+  {
+    tab:'lesson', id:'gangnam-54k', name:'54K 스포츠', region:'강남',
+    tags:['엘리트','유소년','사회인'], parts:'투수 · 타격 · 트레이닝(부상방지·재활)',
+    addr:'서울특별시 강남구 언주로103길 18 역삼드림e빌 지하 1층 (역삼동)',
+    sum:'프로야구 선수·프로구단 트레이너 출신 코치진 · 정밀 검사 후 1:1 맞춤 프로그램, 지정병원 연계',
+    period:'1:1 맞춤 프로그램 · 부상방지·기능회복·퍼포먼스',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'홈페이지에 프로그램 구성만 있고 금액 없음 · 류현진 비시즌 훈련 장소로 소개된 곳(2022 보도)',
+    phone:'010-6356-0464',
+    links:[{label:'홈페이지',url:'https://www.54ksports.co.kr/'},{label:'프로그램',url:'https://www.54ksports.co.kr/coach-1'}]
+  },
+  {
+    tab:'lesson', id:'gangnam-goldenfuture', name:'골든퓨처베이스볼', region:'강남',
+    tags:['엘리트','유소년'], parts:'투수 · 타격 · 피지컬',
+    addr:'서울특별시 강남구 개포로 644 청정빌딩 지하 1층 (일원동)',
+    sum:'신명철 대표(롯데-삼성-KT 출신) · 엘리트 선수 개인 지도 중심',
+    period:'엘리트 1:1 · 유소년',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'야구인닷컴 등록 운영시간 06:00~24:00 · 공개된 가격·프로그램 자료 없음 (조원빈 세인트루이스 계약 지도 — 2022 보도)',
+    phone:'070-7420-0035',
+    links:[{label:'야구인닷컴',url:'https://record.yaguin.com/lesson_list.php'}]
+  },
+
+  /* ---------------- 콜라보 · 강동 (2) ---------------- */
+  {
+    tab:'collab', id:'collab-baroseon', name:'천호 바로선 필라테스', region:'강동',
+    kind:'필라테스·재활', typeLabel:'필라테스(야구 전문)',
+    addr:'서울특별시 강동구 진황도로23길 7 1층 105호 (천호동)',
+    sum:'야구선수 출신 12년 김민우 대표원장이 직접 ‘야구 필라테스’ 지도 — 흉추 가동성·고관절 회전·코어 안정성',
+    period:'야구 필라테스 · 그룹/개인',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'프로야구 출신 박준혁 코치와 야구선수 퍼포먼스 협력 프로그램 진행(2026-10 보도)',
+    phone:'',
+    links:[{label:'보도 기사',url:'https://www.koreayouthdaily.com/news/529369'}]
+  },
+  {
+    tab:'collab', id:'collab-allzwin-plab', name:'올즈윈퍼포먼스랩', region:'강동',
+    kind:'피지컬', typeLabel:'피지컬 · 재활',
+    addr:'서울특별시 강동구 천호대로177길 39 거산유팰리스2차 지하 3층',
+    sum:'재활 → 퍼포먼스 → 리커버리를 한 공간에서 · 드라이브라인 구속증가 정식 코치교육 이수 코치진',
+    period:'재활 · 퍼포먼스 · 리커버리',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'같은 건물 올즈윈베이스볼센터와 결합된 구조 — 레슨+피지컬 패키지화가 가장 자연스러운 곳',
+    phone:'',
+    links:[{label:'홈페이지',url:'https://plab.allzwinsports.com/'}]
+  },
+
+  /* ---------------- 콜라보 · 송파 (5) ---------------- */
+  {
+    tab:'collab', id:'collab-fe', name:'FE트레이닝센터 송파점', region:'송파',
+    kind:'피지컬', typeLabel:'피지컬(종목별)',
+    addr:'서울특별시 송파구 오금로 177 2층',
+    sum:'8개 종목 특화에 “야구: 투구 메커니즘·어깨/팔꿈치 관리·회전력” 명시 · 스포츠과학 전공 트레이너',
+    period:'종목별 퍼포먼스 프로그램',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'홈페이지 FAQ “프로그램 종류와 횟수에 따라 달라지며 정확한 가격은 무료 상담 후 안내”',
+    phone:'',
+    links:[{label:'홈페이지',url:'https://fetc.kr/스포츠/'},{label:'송파점',url:'https://fetc.kr/송파점/'}]
+  },
+  {
+    tab:'collab', id:'collab-nolimit', name:'노리밋 트레이닝센터', region:'송파',
+    kind:'육상·스피드', typeLabel:'육상 · 스피드',
+    addr:'서울특별시 송파구 동남로6길 15 (문정동 일대)',
+    sum:'“야구 투수 피칭의 폭발적 신체사용 = 단거리 달리기” 명시 · 자세 교정·가속·민첩성·플라이오메트릭',
+    period:'1회권 · 10회권 (90분 권장)',
+    session:'90분 권장 (15세 이상)',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'수업료 페이지에 1회권·10회권 구성만 있고 금액 미표기',
+    phone:'',
+    links:[{label:'홈페이지',url:'https://nolimitspeed.com/speed'},{label:'수업료 안내',url:'https://nolimitspeed.com/lessonfee'}]
+  },
+  {
+    tab:'collab', id:'collab-bodyscience', name:'바디사이언스 베이스볼퍼포먼스', region:'송파',
+    kind:'피지컬', typeLabel:'피지컬(야구 전용)',
+    addr:'서울특별시 송파구 가락로 23 지하 1층',
+    sum:'“국내 유일 야구선수 출신 트레이닝팀” 표방 · 프로 비시즌 개인운동 장소, 부상방지·성장기 트레이닝',
+    period:'퍼포먼스 · 성장기 · 컨디셔닝',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'KT 출신 트레이닝팀 · 엘리트 개인레슨 전화문의',
+    phone:'',
+    links:[{label:'야구인닷컴',url:'https://record.yaguin.com/lesson_detail_elite.php?lf_sq=316'}]
+  },
+  {
+    tab:'collab', id:'collab-nfc', name:'NFC 스포츠재활센터', region:'송파',
+    kind:'필라테스·재활', typeLabel:'스포츠 재활(의료)',
+    addr:'서울특별시 송파구 올림픽로 424 (방이동, 국민체력센터)',
+    sum:'태릉·진천 국가대표선수촌 30년 재활실장 · 종목별 메디컬 테스트·달리기 동작분석·복귀 프로그램',
+    period:'메디컬 테스트 · 스포츠 복귀',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'의료기관이라 공개 가격표 없음',
+    phone:'',
+    links:[{label:'홈페이지',url:'https://nfcsports.or.kr/'}]
+  },
+  {
+    tab:'collab', id:'collab-fitnessgyogam', name:'피트니스 교감', region:'송파',
+    kind:'필라테스·재활', typeLabel:'메디컬트레이닝(재활)',
+    addr:'서울특별시 송파구 위례성대로18길 3 (방이동) 3층',
+    sum:'정형외과 전문 재활운동팀 20년·수술 전후 5,000명 이상 지도 — 국가대표 트레이너가 1:1로 어깨·회전근개 재활',
+    period:'종목 특화 재활 4단계 · 컨디셔닝 · 퍼포먼스',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'‘야구 전용’ 표기는 확인되지 않음(종목 특화 프로그램 운영) — 센터 제보로 후보에 추가',
+    phone:'02-412-3088',
+    links:[{label:'스포츠선수재활',url:'http://fitnessgg.ad-media.kr/page/page39'},{label:'당근 프로필',url:'https://www.daangn.com/kr/local-profile/%ED%94%BC%ED%8A%B8%EB%8B%88%EC%8A%A4-%EA%B5%90%EA%B0%90-cmvy78qfxnx5/'}],
+    extras:'08:00~22:00 · 1:1 수업 · 주차'
+  },
+
+  /* ---------------- 콜라보 · 하남 (2) ---------------- */
+  {
+    tab:'collab', id:'collab-ukk-hanam', name:'UKK 메디컬트레이닝센터 하남', region:'하남',
+    kind:'필라테스·재활', typeLabel:'피지컬 · 재활',
+    addr:'경기도 하남시 세미로1길 5 힐즈파크프라자 203호 (풍산동)',
+    sum:'스포츠의학·재활 전공 트레이너의 움직임 평가 기반 재활·기능성 트레이닝 (김찬중 대표 17년차)',
+    period:'움직임 평가 · 재활 트레이닝',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'야구 특화 언급은 없음 — 부상 후 복귀 단계 컨디셔닝에 적합(연계 확인 안 됨)',
+    phone:'',
+    links:[{label:'블로그',url:'https://blog.naver.com/ukikischool'},{label:'소개 글',url:'https://ukikischool.tistory.com/129'}]
+  },
+  {
+    tab:'collab', id:'collab-kidscrossfit', name:'키즈 크로스핏 미사점', region:'하남',
+    kind:'피지컬', typeLabel:'유소년 체력(피지컬)',
+    addr:'경기도 하남시 미사강변동로 95 힐스테이트미사역그랑파사쥬 2층 2051호 (망월동)',
+    sum:'만 3~18세 체력·집중력 프로그램(Teen반 포함) · 성장기 선수의 기초 체력·코어 보강 옵션',
+    period:'연령별 체력 프로그램',
+    session:'미공개',
+    price:{open:true, lines:['1회 체험 25,000원'], cond:'정규 등록비는 미표기'},
+    trial:'가능 (체험 25,000원)',
+    note:'야구 전용 프로그램은 아님 — 야구 특화 여부 확인 안 됨',
+    phone:'',
+    links:[{label:'학원 정보',url:'https://learns.academy/academies/GFAR4PHUN9/키즈-크로스핏-미사점'}]
+  },
+
+  /* ---------------- 콜라보 · 강남 (3) ---------------- */
+  {
+    tab:'collab', id:'collab-ndp', name:'노다웃퍼포먼스', region:'강남',
+    kind:'피지컬', typeLabel:'피지컬·재활(야구 특화)',
+    addr:'서울특별시 강남구 테헤란로38길 45 지하 1~2층 (역삼동)',
+    sum:'류현진·이정후·문동주·안우진 등 프로 선수 컨디셔닝을 표방하는 300평 규모 트레이닝 센터 · 투수 피칭 25m 공간',
+    period:'1:1 퍼스널 트레이닝 · 재활 → 퍼포먼스',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'야구 기술 파트(피칭·타격 코치)와 유소년 야구 아카데미를 같은 공간에서 운영 — “레슨+피지컬” 접점이 가장 많음',
+    phone:'02-2138-2939',
+    links:[{label:'홈페이지',url:'https://www.ndp.co.kr/'},{label:'코치진',url:'https://www.ndp.co.kr/COACH'}]
+  },
+  {
+    tab:'collab', id:'collab-fe-gangnam', name:'FE트레이닝센터 강남점', region:'강남',
+    kind:'피지컬', typeLabel:'피지컬(종목별)',
+    addr:'서울특별시 강남구 도곡로7길 6 4층',
+    sum:'8개 종목 특화에 “야구: 투구 메커니즘·어깨/팔꿈치 관리·회전력” 명시 · 물리치료사·스포츠과학 전공 트레이너',
+    period:'Flowtics 4단계 종목별 퍼포먼스',
+    session:'50~60분 (첫 방문 평가·상담 포함 약 90분)',
+    price:{open:false, lines:[CLOSED]},
+    trial:'첫 방문 무료 컨설팅 (체험권 할인 · 금액 미표기)',
+    note:'송파점(오금로 177)과 같은 브랜드의 강남지점 · FAQ “프로그램과 횟수에 따라 무료 상담 후 안내”',
+    phone:'010-3375-9911',
+    links:[{label:'홈페이지',url:'https://fetc.co.kr/'},{label:'종목 프로그램',url:'https://fetc.kr/스포츠/'}]
+  },
+  {
+    tab:'collab', id:'collab-pbl', name:'PBL 베이스볼 퍼포먼스 트레이닝', region:'강남',
+    kind:'피지컬', typeLabel:'피지컬·재활(야구 전용)',
+    addr:'서울특별시 강남구 역삼로 212 지하 1층 (역삼동)',
+    sum:'김웅진 센터장 18년 야구계 경력 · 트레이너 전원 프로야구·야구선수 출신, 파워·회전·재활 프로그램',
+    period:'파워·스프린트·재활(토미존·팔꿈치) · 투수 레슨 병행',
+    session:'미공개',
+    price:{open:false, lines:[CLOSED]},
+    trial:'미확인',
+    note:'블로그에 투수 레슨·ITP(투구 프로그램) 재개 사례 공개 · 금액은 블로그·지도 어디에도 없음',
+    phone:'010-5190-3435',
+    links:[{label:'블로그',url:'https://blog.naver.com/ppl_performance_lab'}]
+  },
+
+  /* ================= 야구 전문 병원·클리닉 (6) ================= */
+  {
+    tab:'hospital', id:'hosp-kimjinsub', name:'김진섭정형외과의원', region:'송파',
+    kind:'어깨·팔꿈치', typeLabel:'정형외과 의원',
+    addr:'서울특별시 송파구 위례성대로 136 (방이동)',
+    field:'어깨·팔꿈치 (비수술 중점)',
+    hours:'평일 09:00~11:00 / 13:30~16:00 · 토·일 휴진',
+    booking:'전화 예약 필수',
+    baseball:'어깨·팔꿈치 중점 비수술 치료. 류현진·오승환 등 야구선수 진료로 알려진 곳 — 언론 보도 기준.',
+    sum:'“어깨, 팔꿈치 중점 치료(비수술)” — 전화 예약 필수로 운영되는 의원',
+    price:{open:false, lines:[HCLOSED]},
+    note:'선수 진료 이력은 언론 보도 기반이며 병원 홈페이지에 특정 선수 표기는 없음',
+    phone:'02-414-0070',
+    links:[{label:'홈페이지',url:'http://www.shoulderkim.com/'}]
+  },
+  {
+    tab:'hospital', id:'hosp-dallyeora', name:'달려라병원', region:'강동',
+    kind:'어깨·팔꿈치', typeLabel:'정형외과 병원 (척추·관절)',
+    addr:'서울특별시 강동구 천호대로 1110 (성내동, 강동역 3번 출구 245m)',
+    field:'어깨·팔꿈치·손 상지팀 · 척추·관절 · 스포츠메디컬센터',
+    hours:'평일 09:00~18:00 · 토 09:00~13:00 (점심 12:30~14:00)',
+    booking:'전화·온라인 예약',
+    baseball:'LG트윈스 공식협력병원·전담 주치의로 선수 부상을 치료. 관절와순(SLAP)·야구 어깨·테니스엘보 콘텐츠를 직접 운영.',
+    sum:'LG트윈스 협력 병원 — 스포츠메디컬센터에서 도수치료·체외충격파 병행',
+    price:{open:true, lines:['도수치료 30,000~150,000원/회','체외충격파 60,000원(1부위)'], cond:'비급여 109개 항목 공개 (심평원 공개자료 기준)'},
+    note:'비급여 항목·금액은 병원이 자율 결정하므로 방문 전 확인 필요',
+    phone:'1600-7511',
+    links:[{label:'비급여 진료비',url:'https://www.hospitalrun.co.kr/rule/no-insure'},{label:'홈페이지',url:'https://www.hospitalrun.co.kr/'}]
+  },
+  {
+    tab:'hospital', id:'hosp-bonwon', name:'서울본원병원', region:'송파',
+    kind:'재활·도수', typeLabel:'정형외과 병원 (스포츠재활)',
+    addr:'서울특별시 송파구 백제고분로 407 (송파동, 석촌역 3분)',
+    field:'스포츠재활센터 · 관절·척추·족부',
+    hours:'평일 08:30~20:00 · 토 08:30~12:30',
+    booking:'전화·네이버 예약',
+    baseball:'스포츠 손상 재활에서 “야구의 투구” 같은 종목 특이성을 명시. 토미존(UCL 재건) 페이지에서 투구 재활(ITP) 단계를 안내.',
+    sum:'수술·재활 원스톱 — 종목별 생체역학 분석 후 복귀(RTP) 테스트로 복귀 판정',
+    price:{open:false, lines:[HCLOSED]},
+    note:'공개 비급여 가격표는 확인되지 않음',
+    phone:'1644-0750',
+    links:[{label:'스포츠 손상 재활',url:'https://seoulboneone.com/centers/sports-rehab/sports-injury-rehab'},{label:'토미존 수술',url:'https://seoulboneone.com/centers/joint/ucl-reconstruction'}]
+  },
+  {
+    tab:'hospital', id:'hosp-sunsoochon', name:'선수촌병원', region:'송파',
+    kind:'수술·재활', typeLabel:'정형외과 병원 (스포츠의학)',
+    addr:'서울특별시 송파구 올림픽로 76 J타워 3~7층 (잠실)',
+    field:'어깨·팔꿈치·무릎·척추 진료 및 수술 · 스포츠의학센터',
+    hours:'평일 09:00~18:30 · 토 09:00~14:00',
+    booking:'전화·카카오톡 상담',
+    baseball:'“야구 어깨통증은 선수들이 많이 오는 병원”, “팔꿈치관절경수술은 야구선수들이” 콘텐츠 운영. 선수 재활·컨디셔닝·등속성 근기능 검사 장비.',
+    sum:'진료·수술·재활 원스톱 스포츠의학센터 · FC서울 공식 협력병원',
+    price:{open:false, lines:[HCLOSED]},
+    note:'ISOKINETIC 메디컬 그룹과 국내 최초 협약(런던·밀라노 등 FIFA 공식 의료센터)',
+    phone:'1661-3379',
+    links:[{label:'선수 재활',url:'https://www.sunsoochon.com/?depth=7&page_mode=sub&sub_depth=3'},{label:'홈페이지',url:'https://www.sunsoochon.com/'}]
+  },
+  {
+    tab:'hospital', id:'hosp-teamdoctor', name:'국가대표재활의학과의원', region:'송파',
+    kind:'재활·도수', typeLabel:'재활의학과 의원 (스포츠 클리닉)',
+    addr:'서울특별시 송파구 올림픽로 240 롯데월드 웰빙센터 3층 (잠실)',
+    field:'재활의학과 · 스포츠 클리닉(도수·운동재활)',
+    hours:'평일 09:00~19:00 · 토 09:00~13:00 (점심 13:00~14:00)',
+    booking:'전화·네이버 예약',
+    baseball:'윤정중 원장 — 전 국가대표선수촌 주치의(2014~2023). “야구 선수의 어깨는 어깨만 봐서는 안 된다”며 투구 거리·개수를 단계화하는 4단계 재활, 사회인야구 투수 기준 진료.',
+    sum:'국가대표선수촌 시스템을 도입한 재활 클리닉 — 비수술·수술 후 재활',
+    price:{open:false, lines:['비급여 진료비용 페이지 운영','금액 미확인']},
+    note:'비급여 진료비용을 홈페이지에 공개하고 있으나 항목별 금액은 이번 조사에서 확인하지 못함',
+    phone:'02-2143-1401',
+    links:[{label:'잠실 스포츠 클리닉',url:'https://seoulteamdoctor.com/Sports'},{label:'어깨 재활',url:'https://seoulteamdoctor.com/shoulder'}]
+  },
+  {
+    tab:'hospital', id:'hosp-misatop', name:'미사탑재활의학과의원', region:'하남',
+    kind:'재활·도수', typeLabel:'재활의학과 의원 (스포츠재활)',
+    addr:'경기도 하남시 미사강변동로 81 미사역 큐브앤타워 7~8층 (망월동)',
+    field:'재활의학과 · 스포츠재활클리닉 · 소아재활',
+    hours:'평일 09:00~19:00 (화·금 20:00) · 토 09:00~15:00',
+    booking:'전화·카카오톡 상담',
+    baseball:'홈페이지에 독립된 “야구클리닉” 메뉴를 운영. 대한스포츠의학 인증 전문의(유병천 대표원장)가 1:1 맞춤 프로그램으로 진료.',
+    sum:'미사역 20m — 성인 통증·스포츠재활과 소아재활을 함께 보는 재활의학과',
+    price:{open:false, lines:[HCLOSED]},
+    note:'‘야구클리닉’ 페이지가 이미지 중심이라 세부 프로그램 문구는 확인이 제한됨',
+    phone:'031-791-7533',
+    links:[{label:'야구클리닉',url:'https://www.misatop.com/%EC%95%BC%EA%B5%AC%ED%81%B4%EB%A6%AC%EB%8B%89'},{label:'스포츠재활클리닉',url:'https://www.misatop.com/%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%9E%AC%ED%99%9C%ED%81%B4%EB%A6%AC%EB%8B%89'}]
+  },
+
+  /* ---------------- 야구 전문 병원·클리닉 · 강남 (3) ---------------- */
+  {
+    tab:'hospital', id:'hosp-cheongdamreon', name:'청담리온정형외과의원', region:'강남',
+    kind:'어깨·팔꿈치', typeLabel:'정형외과 의원 (스포츠의학)',
+    addr:'서울특별시 강남구 삼성로119길 8 5층 (삼성동)',
+    field:'어깨·팔꿈치(견주관절) · 족부 · 스포츠 손상',
+    hours:'평일 09:00~18:00 (점심 13:00~14:00) · 토 09:00~13:00 · 일 휴진',
+    booking:'전화·온라인 예약',
+    baseball:'이제형 원장 — 현 두산베어스 프로야구단 주치의·KB손해보험 배구단 주치의. “엘리트·프로 야구선수의 어깨 불안정 수술 후 복귀” 논문(JSES 2019) 발표. 2026-11 KBO 유소년 지도자·학부모 세미나에서 어깨 부상 예방 강연.',
+    sum:'프로구단 주치의 출신 견주관절 전문의 — 수술 후 재활까지 한 곳에서',
+    price:{open:true, lines:['도수치료 120,000~240,000원 (종류·시간별)','체외충격파 98,000~234,000원 (강도별)','견관절 초음파 150,000원'], cond:'병원 비급여 안내·심평원 신고가 기준 · 방문 전 재확인'},
+    note:'비급여 항목을 홈페이지에 공개 — 강남구 병원 중 가격 공개 사례',
+    phone:'02-545-7000',
+    links:[{label:'비급여 안내',url:'https://www.cdreon.com/?idx=non-benefit'},{label:'홈페이지',url:'http://www.cdreon.com/'}]
+  },
+  {
+    tab:'hospital', id:'hosp-pro', name:'프로정형외과의원', region:'강남',
+    kind:'어깨·팔꿈치', typeLabel:'정형외과 의원 (어깨·팔꿈치 특화)',
+    addr:'서울특별시 강남구 언주로 123 재능교육빌딩 5층 (논현동)',
+    field:'어깨·팔꿈치·손목 · 스포츠 손상(비수술·수술·재활)',
+    hours:'평일 09:00~18:00 (점심 13:00~14:00) · 토 09:00~13:00 · 일 휴진',
+    booking:'전화·카카오톡 예약',
+    baseball:'장석환 대표원장 — KBO 두산베어스 필드닥터 경력, 전 인제대 서울백병원 스포츠메디컬센터 소장. 어깨 관절경 수술 5,000례 이상.',
+    sum:'매봉역 3분 — 200평 규모, 수술 후 물리·운동치료센터 병행',
+    price:{open:false, lines:[HCLOSED]},
+    note:'홈페이지에서 비급여 가격표가 확인되지 않음',
+    phone:'02-579-7500',
+    links:[{label:'홈페이지',url:'https://www.proshoulder.co.kr/'},{label:'의료진',url:'https://www.proshoulder.co.kr/?idx=c690aa47a99634%2Fc690aa4bf99645'}]
+  },
+  {
+    tab:'hospital', id:'hosp-neon', name:'네온정형외과의원', region:'강남',
+    kind:'어깨·팔꿈치', typeLabel:'정형외과 의원 (어깨·팔꿈치 특화)',
+    addr:'서울특별시 강남구 선릉로131길 8 노벨빌딩 (논현동 111-13)',
+    field:'어깨·팔꿈치 관절 특화',
+    hours:'월~목 09:30~18:00 · 금 09:00~17:00 · 토 09:00~17:00 (점심 11:30~12:00) · 일 휴진',
+    booking:'전화 예약',
+    baseball:'박진영 원장 — 전 올림픽 선수단 수석 팀닥터, KBO 실행위원·대한스포츠의학회 부회장 역임(2016·2021 언론 보도). 진료실에 야구선수 사인볼·유니폼이 있을 정도로 야구선수 진료로 알려진 곳.',
+    sum:'어깨·팔꿈치 특화 — 견주관절 진료 27년(2021 인터뷰 기준), 매년 정형외과 전문의 fellow 교육',
+    price:{open:false, lines:[HCLOSED]},
+    note:'공개된 비급여 가격표 확인 안 됨 · 전화 예약',
+    phone:'02-540-3200',
+    links:[{label:'홈페이지',url:'http://www.neon.or.kr/'},{label:'언론 인터뷰',url:'https://www.monews.co.kr/news/articleView.html?idxno=89192'}]
+  }
+];
+
+/* ---------- state ---------- */
+const state = { tab:'lesson', region:'전체', tag:'전체', priceOnly:false, q:'' };
+const TAGS = {
+  lesson:['전체','유소년','사회인','엘리트'],
+  collab:['전체','피지컬','육상·스피드','필라테스·재활'],
+  hospital:['전체','어깨·팔꿈치','재활·도수','수술·재활']
+};
+
+const TAB_LABEL = { lesson:'야구 레슨장', collab:'피지컬 콜라보', hospital:'야구 전문 병원·클리닉' };
+const TAG_LABEL = { lesson:'대상', collab:'종목', hospital:'진료' };
+
+const $ = s => document.querySelector(s);
+const grid = $('#grid');
+
+const lessons  = CENTERS.filter(c=>c.tab==='lesson');
+const collabs  = CENTERS.filter(c=>c.tab==='collab');
+const hosps    = CENTERS.filter(c=>c.tab==='hospital');
+const centers  = lessons.concat(collabs);
+
+/* ---------- header counts ---------- */
+$('#cntLesson').textContent = lessons.length;
+$('#cntCollab').textContent = collabs.length;
+$('#cntHosp').textContent = hosps.length;
+$('#statCenters').textContent = centers.length;
+$('#statHosp').textContent = hosps.length;
+$('#statOpen').textContent = CENTERS.filter(c=>c.price.open).length;
+$('#statClosed').textContent = CENTERS.filter(c=>!c.price.open).length;
+
+/* ---------- helpers ---------- */
+function matchesTag(c){
+  if(state.tag==='전체') return true;
+  if(c.tab==='lesson') return (c.tags||[]).includes(state.tag);
+  return c.kind===state.tag;
+}
+function matchesQuery(c){
+  const q = state.q.trim().toLowerCase();
+  if(!q) return true;
+  const hay = [c.name,c.addr,c.sum,c.parts,c.typeLabel,c.region,c.kind,c.field,c.baseball,
+    (c.tags||[]).join(' '),(c.extras||''),(c.note||''),(c.hours||'')].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+function filtered(){
+  return CENTERS.filter(c=>
+    c.tab===state.tab &&
+    (state.region==='전체' || c.region===state.region) &&
+    matchesTag(c) &&
+    (!state.priceOnly || c.price.open) &&
+    matchesQuery(c)
+  );
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+
+function cardHTML(c){
+  const isLesson = c.tab==='lesson';
+  const isHosp   = c.tab==='hospital';
+  const closedTxt = isHosp ? HCLOSED : CLOSED;
+
+  const tags = isLesson
+    ? (c.tags||[]).map(t=>'<span class="badge tag">'+esc(t)+'</span>').join('')
+    : (isHosp
+        ? '<span class="badge hosp-type">'+esc(c.kind)+'</span>'
+        : '<span class="badge tag">'+esc(c.kind)+'</span>');
+
+  const typeBadge = isLesson
+    ? (c.parts && c.parts!=='정보 미확인'
+        ? '<span class="badge tag">'+esc(c.parts.split(' · ').slice(0,3).join(' · '))+'</span>'
+        : '<span class="badge tag">정보 미확인</span>')
+    : (isHosp ? '<span class="badge tag">'+esc(c.typeLabel)+'</span>'
+              : '<span class="badge badge-type">'+esc(c.typeLabel)+'</span>');
+
+  const partsLine = (isLesson ? c.parts : c.typeLabel);
+
+  let priceCell;
+  if(c.price.open){
+    const items = c.price.lines.map(l=>'<li>'+esc(l)+'</li>').join('');
+    priceCell = '<div class="price"><dt>'+(isHosp?'비급여·도수 가격':'가격')+'</dt><dd><ul>'+items+'</ul>'
+      + (c.price.cond ? '<span class="cond">'+esc(c.price.cond)+'</span>' : '') + '</dd></div>';
+  }else{
+    const txt = isHosp ? c.price.lines.join(' / ') : closedTxt;
+    priceCell = '<div class="price is-closed"><dt>'+(isHosp?'비급여·도수 가격':'가격')+'</dt><dd>'+esc(txt)+'</dd></div>';
+  }
+
+  const specCells = isHosp
+    ? '<div><dt>진료 분야</dt><dd>'+esc(c.field)+'</dd></div>'
+      + '<div><dt>진료 시간</dt><dd>'+esc(c.hours)+'</dd></div>'
+      + priceCell
+      + '<div><dt>예약</dt><dd>'+esc(c.booking)+'</dd></div>'
+    : '<div><dt>기간/방식</dt><dd>'+esc(c.period)+'</dd></div>'
+      + '<div><dt>1회 시간</dt><dd>'+esc(c.session)+'</dd></div>'
+      + priceCell
+      + '<div><dt>체험 가능</dt><dd>'+esc(c.trial)+'</dd></div>';
+
+  let actions = '';
+  if(c.phone) actions += '<a class="btn call" href="tel:'+c.phone.replace(/[^0-9+]/g,'')+'"><span class="dot"></span>전화 '+esc(c.phone)+'</a>';
+  (c.links||[]).slice(0,2).forEach(l=>{ actions += '<a class="btn" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>'; });
+  if(!c.phone && (!c.links || c.links.length===0)) actions += '<span class="nochannel">공개된 전화·채널 없음 — 지도 앱에서 확인</span>';
+
+  return '<article class="card" data-id="'+esc(c.id)+'">'
+    + '<div class="card-top"><span class="badge region" data-r="'+esc(c.region)+'">'+esc(c.region)+'</span>'+tags
+    + (c.price.open ? '<span class="badge p-open">'+(isHosp?'비급여 공개':'가격 공개')+'</span>'
+                    : '<span class="badge p-closed">'+esc(closedTxt)+'</span>')
+    + '</div>'
+    + '<h3>'+esc(c.name)+'</h3>'
+    + '<p class="addr">📍 '+esc(c.addr)+'</p>'
+    + '<p class="parts">'+esc(partsLine)+'</p>'
+    + '<p class="sum">'+esc(c.sum)+'</p>'
+    + (isHosp ? '<div class="bbr"><b>야구 특화</b> '+esc(c.baseball)+'</div>' : '')
+    + '<div class="spec">'+specCells+'</div>'
+    + (c.note ? '<p class="note">'+esc(c.note)+'</p>' : '')
+    + (c.extras ? '<p class="note">편의: '+esc(c.extras)+'</p>' : '')
+    + '<div class="actions">'+actions+'</div>'
+    + '</article>';
+}
+
+/* ---------- render ---------- */
+function renderChips(){
+  const box = $('#tagChips');
+  box.innerHTML = '<span class="lbl">'+TAG_LABEL[state.tab]+'</span>' +
+    TAGS[state.tab].map(t=>'<button class="chip" aria-pressed="'+(state.tag===t)+'" data-tag="'+t+'">'+t+'</button>').join('');
+  box.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+    state.tag = b.dataset.tag; renderChips(); render();
+  }));
+}
+
+function render(){
+  const list = filtered();
+  grid.innerHTML = list.map(cardHTML).join('');
+  $('#empty').hidden = list.length>0;
+  grid.hidden = list.length===0;
+  $('#comboSection').hidden = state.tab!=='collab';
+  $('#hospNote').hidden = state.tab!=='hospital';
+
+  const pool = state.tab==='lesson' ? lessons : state.tab==='collab' ? collabs : hosps;
+  const openCount = pool.filter(c=>c.price.open).length;
+  $('#resultText').innerHTML = '<b>'+list.length+'곳</b> 표시 · '+TAB_LABEL[state.tab]+' '
+    + pool.length+'곳 중 (가격 공개 '+openCount+'곳)';
+
+  const dirty = state.region!=='전체' || state.tag!=='전체' || state.priceOnly || state.q.trim()!=='';
+  $('#resetBtn').hidden = !dirty;
+  document.querySelectorAll('#regionChips .chip').forEach(b=>{
+    b.setAttribute('aria-pressed', String(b.dataset.region===state.region));
+  });
+}
+
+/* ---------- events ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+  t.setAttribute('aria-selected','true');
+  state.tab = t.dataset.tab;
+  state.tag = '전체';
+  renderChips(); render();
+}));
+
+document.querySelectorAll('#regionChips .chip').forEach(b=>b.addEventListener('click',()=>{
+  state.region = b.dataset.region; render();
+}));
+
+$('#priceOnly').addEventListener('change', e=>{ state.priceOnly = e.target.checked; render(); });
+$('#q').addEventListener('input', e=>{ state.q = e.target.value; render(); });
+
+function resetAll(){
+  state.region='전체'; state.tag='전체'; state.priceOnly=false; state.q='';
+  $('#q').value=''; $('#priceOnly').checked=false;
+  renderChips(); render();
+}
+$('#resetBtn').addEventListener('click', resetAll);
+$('#emptyReset').addEventListener('click', resetAll);
+
+['#mockBtn','#mockBtn2'].forEach(sel=>{
+  const el = $(sel); if(el) el.addEventListener('click', ()=>{ $('#modal').classList.add('on'); });
+});
+$('#modalClose').addEventListener('click', ()=>{ $('#modal').classList.remove('on'); });
+$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') $('#modal').classList.remove('on'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') $('#modal').classList.remove('on'); });
+
+/* ---------- boot ---------- */
+renderChips();
+render();
+</script>
+</body>
+</html>
