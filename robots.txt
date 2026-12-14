@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mmmhanam.github.io/Baseballpick/sitemap.xml

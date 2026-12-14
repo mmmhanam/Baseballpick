@@ -28,3 +28,10 @@ LD_LIBRARY_PATH=/workspace/sysroot/usr/lib/x86_64-linux-gnu:/workspace/sysroot/u
 python3 downloads/baseball_pilot/capture_gangnam_cards.py
 ```
 모바일 390×844 / 데스크톱 1280×800 캡처 + 필터 동작 확인(지역·대상·가격공개 토글·검색·탭 전환·강남 필터)을 함께 실행합니다.
+
+## SEO · 검색 유입
+- `<head>`: 검색용 `<title>`·`description`, `canonical`, `robots`, OpenGraph(og:type/title/description/url/locale/site_name/image), Twitter Card(`summary_large_image`)
+- `og-image.png` — 카카오톡·카페 공유 미리보기용 1200×630 (생성 원본: `downloads/baseball_pilot/og_card.html` → Playwright 렌더)
+- 구조화 데이터: `WebSite` + `FAQPage`(3문항) JSON-LD. FAQ 문항은 페이지 하단 "자주 묻는 질문" 섹션과 같은 내용
+- `robots.txt` — 전체 허용 + 사이트맵 지정 / `sitemap.xml` — 1개 URL(2026-12-15, weekly, 1.0)
+- 네이버 서치어드바이저·구글 서치콘솔 소유권 메타태그는 `<head>`의 `<!-- search-console-verification -->` 주석 자리에 추가
